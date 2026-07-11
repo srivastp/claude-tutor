@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+
+{% block title %}Course Explainer{% endblock %}
+
+{% block content %}
+<h1>Welcome to the Course Explainer</h1>
+<p>This application provides an overview of various courses available.</p>
+<h2>Available Courses</h2>
+<ul>
+  {% for c in courses %}
+  <li><a href="{{ url_for('course', course_id=loop.index0) }}">{{ c.title }}</a></li>
+  {% endfor %}
+</ul>
+{% endblock %}

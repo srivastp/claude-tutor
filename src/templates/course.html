@@ -1,0 +1,21 @@
+{% extends 'layout.html' %}
+
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block content %}
+<h4>Course Details</h4>
+<div class="course-details">
+    <h1>{{ course.title }}</h1>
+    <p>{{ course.description }}</p>
+    <h2>Instructor: {{ course.instructor }}</h2>
+    <h3>Duration: {{ course.duration }}</h3>
+    {% if course.topics %}
+    <h4>Topics Covered:</h4>
+    <ul>
+        {% for topic in course.topics %}
+        <li>{{ topic }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
+{% endblock %}
